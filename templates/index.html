@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Unit Converter | Convert Anything, Instantly</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <!-- Background Animation -->
+    <div class="background-animation">
+        <div class="floating-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+            <div class="shape shape-4"></div>
+            <div class="shape shape-5"></div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-exchange-alt"></i>
+                <h1>Smart Converter</h1>
+            </div>
+            <nav class="nav">
+                <a href="#converter" class="nav-link active">Converter</a>
+                <a href="#batch" class="nav-link">Batch</a>
+                <a href="#history" class="nav-link">History</a>
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <!-- Hero Section -->
+            <section class="hero">
+                <h2 class="hero-title">Convert Units <span class="gradient-text">Instantly</span></h2>
+                <p class="hero-subtitle">The smartest unit converter with live conversion and beautiful interface</p>
+            </section>
+
+            <!-- Converter Interface -->
+            <section class="converter-section" id="converter">
+                <div class="converter-card">
+                    <!-- Category Selection -->
+                    <div class="category-selector">
+                        <h3><i class="fas fa-layer-group"></i> Choose Category</h3>
+                        <div class="category-grid">
+                            <button class="category-btn active" data-category="length">
+                                <i class="fas fa-ruler"></i>
+                                <span>Length</span>
+                            </button>
+                            <button class="category-btn" data-category="weight">
+                                <i class="fas fa-weight"></i>
+                                <span>Weight</span>
+                            </button>
+                            <button class="category-btn" data-category="temperature">
+                                <i class="fas fa-thermometer-half"></i>
+                                <span>Temperature</span>
+                            </button>
+                            <button class="category-btn" data-category="volume">
+                                <i class="fas fa-flask"></i>
+                                <span>Volume</span>
+                            </button>
+                            <button class="category-btn" data-category="area">
+                                <i class="fas fa-square"></i>
+                                <span>Area</span>
+                            </button>
+                            <button class="category-btn" data-category="speed">
+                                <i class="fas fa-tachometer-alt"></i>
+                                <span>Speed</span>
+                            </button>
+                            <button class="category-btn" data-category="energy">
+                                <i class="fas fa-bolt"></i>
+                                <span>Energy</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Conversion Interface -->
+                    <div class="conversion-interface">
+                        <!-- From Section -->
+                        <div class="input-section from-section">
+                            <label class="input-label">
+                                <i class="fas fa-arrow-right"></i>
+                                From
+                            </label>
+                                                    <div class="input-group">
+                            <input type="text" id="fromValue" class="input-field" placeholder="Enter value (e.g., 5, 1/2, 1.5e3)" step="any">
+                            <select id="fromUnit" class="unit-select">
+                                <!-- Options populated by JavaScript -->
+                            </select>
+                        </div>
+                        <div class="input-suggestions" id="fromSuggestions"></div>
+                        </div>
+
+                        <!-- Swap Button -->
+                        <div class="swap-section">
+                            <button class="swap-btn" id="swapBtn">
+                                <i class="fas fa-exchange-alt"></i>
+                            </button>
+                        </div>
+
+                        <!-- To Section -->
+                        <div class="input-section to-section">
+                            <label class="input-label">
+                                <i class="fas fa-arrow-left"></i>
+                                To
+                            </label>
+                                                    <div class="input-group">
+                            <input type="text" id="toValue" class="input-field result-field" placeholder="Result" readonly>
+                            <select id="toUnit" class="unit-select">
+                                <!-- Options populated by JavaScript -->
+                            </select>
+                        </div>
+                        <div class="precision-control">
+                            <label>Precision: <input type="range" id="precisionSlider" min="0" max="10" value="6"> <span id="precisionValue">6</span> decimals</label>
+                        </div>
+                        </div>
+                    </div>
+
+                    <!-- Conversion Result Display -->
+                    <div class="result-display" id="resultDisplay">
+                                            <div class="result-content">
+                        <div class="result-text">
+                            <span id="resultEquation">1 meter = 3.28084 feet</span>
+                        </div>
+                        <div class="result-precision">
+                            <span id="precisionResult">Precise: 3.280840000</span>
+                        </div>
+                        <div class="result-formula">
+                            <span id="conversionFormula">1 meter = 3.28084 feet</span>
+                        </div>
+                    </div>
+                        <div class="result-actions">
+                            <button class="copy-btn" id="copyResult" title="Copy result">
+                                <i class="fas fa-copy"></i>
+                            </button>
+                            <button class="favorite-btn" id="favoriteResult" title="Add to favorites">
+                                <i class="far fa-star"></i>
+                            </button>
+                            <button class="formula-btn" id="showFormula" title="Show formula">
+                                <i class="fas fa-calculator"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Quick Conversions -->
+                    <div class="quick-conversions">
+                        <h4><i class="fas fa-bolt"></i> Quick Conversions</h4>
+                        <div class="quick-grid" id="quickGrid">
+                            <!-- Populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Batch Conversion Section -->
+            <section class="batch-section" id="batch">
+                <div class="batch-card">
+                    <h3><i class="fas fa-list"></i> Batch Conversion</h3>
+                    <div class="batch-controls">
+                        <div class="batch-input-section">
+                            <label>Enter multiple values (comma or line separated):</label>
+                            <textarea id="batchInput" class="batch-textarea" placeholder="1, 2, 3, 4, 5&#10;or&#10;1&#10;2&#10;3&#10;4&#10;5"></textarea>
+                        </div>
+                        <div class="batch-units">
+                            <div class="batch-unit-group">
+                                <label>From:</label>
+                                <select id="batchFromUnit" class="unit-select"></select>
+                            </div>
+                            <div class="batch-unit-group">
+                                <label>To:</label>
+                                <select id="batchToUnit" class="unit-select"></select>
+                            </div>
+                        </div>
+                        <button class="batch-convert-btn" id="batchConvertBtn">
+                            <i class="fas fa-calculator"></i> Convert All
+                        </button>
+                    </div>
+                    <div class="batch-results" id="batchResults">
+                        <!-- Results will be populated here -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Comparison Mode Section -->
+            <section class="comparison-section" id="comparison">
+                <div class="comparison-card">
+                    <h3><i class="fas fa-balance-scale"></i> Comparison Mode</h3>
+                    <div class="comparison-input">
+                        <input type="text" id="comparisonValue" class="input-field" placeholder="Enter value to compare">
+                        <select id="comparisonFromUnit" class="unit-select"></select>
+                    </div>
+                    <div class="comparison-results" id="comparisonResults">
+                        <!-- Comparison results will be shown here -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Favorites Section -->
+            <section class="favorites-section" id="favorites">
+                <div class="favorites-card">
+                    <h3><i class="fas fa-star"></i> Favorite Conversions</h3>
+                    <div class="favorites-list" id="favoritesList">
+                        <div class="empty-favorites">
+                            <i class="fas fa-star"></i>
+                            <p>No favorites yet. Star conversions to save them here!</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- History Section -->
+            <section class="history-section" id="history">
+                <div class="history-card">
+                    <h3><i class="fas fa-history"></i> Conversion History</h3>
+                    <div class="history-list" id="historyList">
+                        <div class="empty-history">
+                            <i class="fas fa-clock"></i>
+                            <p>No conversions yet. Start converting to see your history!</p>
+                        </div>
+                    </div>
+                    <button class="clear-history-btn" id="clearHistory">
+                        <i class="fas fa-trash"></i>
+                        Clear History
+                    </button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Smart Converter. Built with ❤️ for seamless conversions.</p>
+        </div>
+    </footer>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner">
+            <div class="spinner"></div>
+            <p>Converting...</p>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Formula Modal -->
+    <div class="modal-overlay" id="formulaModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-calculator"></i> Conversion Formula</h3>
+                <button class="modal-close" id="closeFormula">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="formula-display" id="formulaDisplay">
+                    <!-- Formula content -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
+    <meta name="theme-color" content="#667eea">
+    <link rel="apple-touch-icon" href="{{ url_for('static', filename='icon-192.png') }}">
+
+    <!-- JavaScript -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+    
+    <!-- PWA Service Worker Registration -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function() {
+                navigator.serviceWorker.register('/static/sw.js')
+                    .then(function(registration) {
+                        console.log('SW registered: ', registration);
+                    }, function(registrationError) {
+                        console.log('SW registration failed: ', registrationError);
+                    });
+            });
+        }
+    </script>
+</body>
+</html> 
